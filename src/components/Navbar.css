@@ -1,0 +1,257 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  padding: 0 40px;
+  background: black;
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+/* ========== LOGO ========== */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-main {
+  height: 55px;
+  width: 260px;
+  object-fit: contain;
+}
+
+/* ========== NAV LINKS ========== */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+/* Link base */
+.nav-links li a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+/* 🔥 Hover underline animation */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: gold;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: gold;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* 🔥 Active link */
+.active-link {
+  color: gold !important;
+  font-weight: 600;
+}
+
+.active-link::after {
+  width: 100%;
+}
+
+/* ========== ICONS ========== */
+.nav-icons {
+  font-size: 22px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+/* ========== HAMBURGER ========== */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 1100;
+  color: white;
+}
+
+/* ========== OVERLAY ========== */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+
+  z-index: 999;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ========== TABLET ========== */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 25px;
+  }
+
+  .logo-main {
+    width: 200px;
+  }
+
+  .nav-links {
+    gap: 25px;
+  }
+}
+
+/* ========== MOBILE DRAWER ========== */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-icons {
+    display: none;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 260px;
+    max-width: 80%;
+    height: 100vh;
+
+    background: #000;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.4);
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 90px 25px 40px;
+    gap: 20px;
+
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links li a {
+    display: block;
+    width: 100%;
+    font-size: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* remove underline animation in mobile */
+  .nav-links li a::after {
+    display: none;
+  }
+
+  .logo-main {
+    width: 170px;
+  }
+}
+
+/* ========== SMALL MOBILE ========== */
+@media (max-width: 480px) {
+  .navbar {
+    height: 65px;
+    padding: 0 15px;
+  }
+
+  .logo-main {
+    width: 140px;
+  }
+
+  .menu-toggle {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    width: 220px;
+    padding: 80px 20px 30px;
+  }
+
+  .nav-links li a {
+    font-size: 16px;
+  }
+}
+
+/* ========== EXTRA SMALL ========== */
+@media (max-width: 360px) {
+  .logo-main {
+    width: 120px;
+  }
+
+  .nav-links {
+    width: 200px;
+    padding: 75px 15px;
+  }
+
+  .nav-links li a {
+    font-size: 15px;
+  }
+}
+
+/* ========== ULTRA SMALL ========== */
+@media (max-width: 320px) {
+  .logo-main {
+    width: 110px;
+  }
+
+  .nav-links {
+    width: 180px;
+  }
+
+  .nav-links li a {
+    font-size: 14px;
+  }
+}
+
+/* Prevent background scroll when menu open */
+body.menu-open {
+  overflow: hidden;
+}

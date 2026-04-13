@@ -1,3 +1,25 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+@media (max-width: 768px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero img {
+    height: 300px;
+  }
+
+}
 .App {
   text-align: center;
 }
